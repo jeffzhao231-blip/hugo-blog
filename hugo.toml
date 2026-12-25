@@ -1,0 +1,53 @@
+baseURL = 'https://example.org/'
+locale = 'zh-cn'
+title = 'My Hugo Blog'
+theme = 'PaperMod'
+
+# 站点语言与菜单
+defaultContentLanguage = 'zh'
+[params]
+  description = '一个用 Hugo 搭建的静态博客'
+  author = 'admin'
+
+  # 首页信息
+  homeInfoParams = { Title = '你好 👋', Content = '欢迎来到我的 Hugo 博客' }
+
+  # 显示设置
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowRssButtonInSectionTermList = true
+  ShowToc = true          # 文章目录
+  TocOpen = false
+
+  [params.assets]
+    favicon = ''
+
+[[menu.main]]
+  identifier = 'posts'
+  name = '文章'
+  pageRef = '/posts'
+  weight = 10
+
+[[menu.main]]
+  identifier = 'tags'
+  name = '标签'
+  pageRef = '/tags'
+  weight = 20
+
+[[menu.main]]
+  identifier = 'search'
+  name = '搜索'
+  url = '/search/'
+  weight = 30
+
+# 搜索（PaperMod 基于 fuse.js）
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+  section = ['HTML', 'RSS']
+
+[markup]
+  [markup.highlight]
+    noClasses = false
